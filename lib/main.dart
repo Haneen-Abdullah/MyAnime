@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
-import 'router.dart' ;
-void main() {
+import 'auth_service.dart';
+import 'router.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await AuthService.instance.init();
+
   runApp(const MyApp());
 }
 
