@@ -2,10 +2,10 @@
 
 ### From a Practice API to a Real API: Kitsu Anime
 
-![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-3.13-0175C2?logo=dart&logoColor=white)
-![Dio](https://img.shields.io/badge/dio-5.11-blue)
-![go_router](https://img.shields.io/badge/go__router-18.1-blue)
+!\[Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter\&logoColor=white)
+!\[Dart](https://img.shields.io/badge/Dart-3.13-0175C2?logo=dart\&logoColor=white)
+!\[Dio](https://img.shields.io/badge/dio-5.11-blue)
+!\[go\_router](https://img.shields.io/badge/go\_\_router-18.1-blue)
 
 In [Section 6](https://github.com/Atef-Mousa/flutter-course-section-6) we learned how networking works: requests, responses, HTTP methods, status codes and Dio error types. Most of that was done with **DummyJSON**, an API built for learning.
 
@@ -14,34 +14,35 @@ In this section we take everything from Section 6 and use it with a **real** API
 
 This repository has the code from the section and a summary of every new concept, so you can use it to review and study.
 
-> 📌 **This is the base project, not the finished app.**
-> It shows the concepts and works when everything goes well. Making it ready for everything a real API can do is **your task in Google Classroom**. See [Your task](#your-task-google-classroom).
+> 📌 \*\*This is the base project, not the finished app.\*\*
+> It shows the concepts and works when everything goes well. Making it ready for everything a real API can do is \*\*your task in Google Classroom\*\*. See \[Your task](#your-task-google-classroom).
 
----
+\---
 
 ## Table of Contents
 
-- [What's in this repository](#whats-in-this-repository)
-- [How to study this section](#how-to-study-this-section)
-- [Quick recap from Section 6](#quick-recap-from-section-6)
-- [Concepts summary](#concepts-summary)
-  - [1. Practice API vs real API](#1-practice-api-vs-real-api)
-  - [2. Reading requests and responses with REST Client](#2-reading-requests-and-responses-with-rest-client)
-  - [3. Headers: Accept and Content-Type](#3-headers-accept-and-content-type)
-  - [4. BaseOptions: one place for the shared settings](#4-baseoptions-one-place-for-the-shared-settings)
-  - [5. The model: from JSON to a Dart object](#5-the-model-from-json-to-a-dart-object)
-  - [6. Error handling: our own ApiException](#6-error-handling-our-own-apiexception)
-  - [7. Pagination: infinite scroll](#7-pagination-infinite-scroll)
-  - [8. The UI: states, mounted and dispose](#8-the-ui-states-mounted-and-dispose)
-- [The full flow](#the-full-flow)
-- [Break it on purpose](#break-it-on-purpose)
-- [Your task (Google Classroom)](#your-task-google-classroom)
-- [What's next](#whats-next)
-- [How to run the project](#how-to-run-the-project)
-- [Check yourself](#check-yourself)
-- [Resources](#resources)
+* [What's in this repository](#whats-in-this-repository)
+* [How to study this section](#how-to-study-this-section)
+* [Quick recap from Section 6](#quick-recap-from-section-6)
+* [Concepts summary](#concepts-summary)
 
----
+  * [1. Practice API vs real API](#1-practice-api-vs-real-api)
+  * [2. Reading requests and responses with REST Client](#2-reading-requests-and-responses-with-rest-client)
+  * [3. Headers: Accept and Content-Type](#3-headers-accept-and-content-type)
+  * [4. BaseOptions: one place for the shared settings](#4-baseoptions-one-place-for-the-shared-settings)
+  * [5. The model: from JSON to a Dart object](#5-the-model-from-json-to-a-dart-object)
+  * [6. Error handling: our own ApiException](#6-error-handling-our-own-apiexception)
+  * [7. Pagination: infinite scroll](#7-pagination-infinite-scroll)
+  * [8. The UI: states, mounted and dispose](#8-the-ui-states-mounted-and-dispose)
+* [The full flow](#the-full-flow)
+* [Break it on purpose](#break-it-on-purpose)
+* [Your task (Google Classroom)](#your-task-google-classroom)
+* [What's next](#whats-next)
+* [How to run the project](#how-to-run-the-project)
+* [Check yourself](#check-yourself)
+* [Resources](#resources)
+
+\---
 
 ## What's in this repository
 
@@ -51,11 +52,11 @@ flutter-course-section-7/
 │   ├── main.dart            App entry point (MaterialApp.router)
 │   ├── router.dart          Routes: /home and /fav
 │   ├── anime.dart           Model: the Anime class and fromJson
-│   ├── anime_service.dart   Service: Dio settings and the API call
-│   ├── api_exception.dart   Errors: turns Dio errors into clear messages
-│   ├── home_page.dart       Screen: loading, error, grid and pagination
-│   ├── anime_card.dart      Widget: one anime card
-│   └── fav_page.dart        Favorites page (empty for now)
+│   ├── anime\_service.dart   Service: Dio settings and the API call
+│   ├── api\_exception.dart   Errors: turns Dio errors into clear messages
+│   ├── home\_page.dart       Screen: loading, error, grid and pagination
+│   ├── anime\_card.dart      Widget: one anime card
+│   └── fav\_page.dart        Favorites page (empty for now)
 ├── kitsu.http               30+ GET requests to explore Kitsu with the REST Client extension
 └── README.md                You are here
 ```
@@ -64,15 +65,15 @@ Each file has **one job**. The UI never talks to Dio and never reads raw JSON:
 
 ```mermaid
 flowchart LR
-    UI["home_page.dart<br/>(UI)"] -->|asks for data| S["anime_service.dart<br/>(Service)"]
-    S -->|GET /anime| API[("Kitsu API")]
+    UI\["home\_page.dart<br/>(UI)"] -->|asks for data| S\["anime\_service.dart<br/>(Service)"]
+    S -->|GET /anime| API\[("Kitsu API")]
     API -->|JSON| S
-    S -->|fromJson| M["anime.dart<br/>(Model)"]
+    S -->|fromJson| M\["anime.dart<br/>(Model)"]
     S -->|list of Anime| UI
     S -.->|ApiException| UI
 ```
 
----
+\---
 
 ## How to study this section
 
@@ -81,44 +82,44 @@ flowchart LR
 3. Run the app, then do [Break it on purpose](#break-it-on-purpose) to see every error message yourself.
 4. Answer [Check yourself](#check-yourself), then do [your task](#your-task-google-classroom) in Google Classroom.
 
----
+\---
 
 ## Quick recap from Section 6
 
 You should already know these. If not, go back to the [Section 6 README](https://github.com/Atef-Mousa/flutter-course-section-6) first.
 
-| Concept | One-line reminder |
-| --- | --- |
-| Client and server | The app sends a **request**, the server sends back a **response** |
-| HTTP methods | GET read, POST create, PUT replace, PATCH change part, DELETE remove |
-| Query parameters | After `?` in the URL. In Dio: `queryParameters: {...}` |
-| JSON | Dio converts it for you: `{}` → `Map<String, dynamic>`, `[]` → `List` |
-| Status codes | 2xx success, 4xx your request is wrong, 5xx the server has a problem |
-| `DioException` | Thrown on any failure, **including** 4xx and 5xx responses. `e.type` tells you why |
+|Concept|One-line reminder|
+|-|-|
+|Client and server|The app sends a **request**, the server sends back a **response**|
+|HTTP methods|GET read, POST create, PUT replace, PATCH change part, DELETE remove|
+|Query parameters|After `?` in the URL. In Dio: `queryParameters: {...}`|
+|JSON|Dio converts it for you: `{}` → `Map<String, dynamic>`, `\[]` → `List`|
+|Status codes|2xx success, 4xx your request is wrong, 5xx the server has a problem|
+|`DioException`|Thrown on any failure, **including** 4xx and 5xx responses. `e.type` tells you why|
 
----
+\---
 
 ## Concepts summary
 
-### 1. Practice API vs real API
+### 1\. Practice API vs real API
 
-| | DummyJSON (Section 6) | Kitsu (Section 7) |
-| --- | --- | --- |
-| Built for | Learning | Real apps and real users |
-| Response shape | Flat and simple: `data["posts"][0]["title"]` | Deeply nested: `data["data"][0]["attributes"]["posterImage"]["medium"]` |
-| Format | Plain JSON (`application/json`) | **JSON:API** (`application/vnd.api+json`) |
-| Data types | What you expect | Surprises: the rating is a **String** (`"82.28"`), not a number |
-| Missing values | Every field is always there | Some fields can be **`null`** |
-| Pagination | `limit` and `skip` | `page[limit]` and `page[offset]`, with brackets |
-| Page size | You decide | **10 items** by default, **20 at most**. Ask for more → **400** |
-| Amount of data | Small objects | More than 30 attributes per item; ask only for what you need with `fields[anime]` |
-| Error details | Simple message | An `errors` array that explains exactly what you did wrong |
-| Address | Stays the same | Can change: Kitsu moved from `kitsu.io` to `kitsu.app` |
-| Wrong `Accept` header | Ignored | Rejected with **406 Not Acceptable** |
+||DummyJSON (Section 6)|Kitsu (Section 7)|
+|-|-|-|
+|Built for|Learning|Real apps and real users|
+|Response shape|Flat and simple: `data\["posts"]\[0]\["title"]`|Deeply nested: `data\["data"]\[0]\["attributes"]\["posterImage"]\["medium"]`|
+|Format|Plain JSON (`application/json`)|**JSON:API** (`application/vnd.api+json`)|
+|Data types|What you expect|Surprises: the rating is a **String** (`"82.28"`), not a number|
+|Missing values|Every field is always there|Some fields can be **`null`**|
+|Pagination|`limit` and `skip`|`page\[limit]` and `page\[offset]`, with brackets|
+|Page size|You decide|**10 items** by default, **20 at most**. Ask for more → **400**|
+|Amount of data|Small objects|More than 30 attributes per item; ask only for what you need with `fields\[anime]`|
+|Error details|Simple message|An `errors` array that explains exactly what you did wrong|
+|Address|Stays the same|Can change: Kitsu moved from `kitsu.io` to `kitsu.app`|
+|Wrong `Accept` header|Ignored|Rejected with **406 Not Acceptable**|
 
 **The lesson:** with a real API, never guess. **Read the documentation and look at a real response before you write any code.**
 
-### 2. Reading requests and responses with REST Client
+### 2\. Reading requests and responses with REST Client
 
 Before writing Dart code, we send the request by hand and look at **everything** that goes and comes back. The [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) extension in VS Code lets you do this from a simple text file: [`kitsu.http`](kitsu.http).
 
@@ -138,7 +139,7 @@ Content-Type: application/vnd.api+json; charset=utf-8
 ...
 
 {
-  "data": [
+  "data": \[
     {
       "id": "1",
       "type": "anime",
@@ -162,40 +163,41 @@ Content-Type: application/vnd.api+json; charset=utf-8
 ```
 
 What to notice:
-- The list is inside `"data"`.
-- The values we want are one level deeper, inside `"attributes"`.
-- `"links"` tells us where the next page is.
+
+* The list is inside `"data"`.
+* The values we want are one level deeper, inside `"attributes"`.
+* `"links"` tells us where the next page is.
 
 #### What's inside `kitsu.http`
 
 The file has more than 30 GET requests, grouped into parts. Send them in order. Every part teaches one idea you'll find in almost every real API:
 
-| Part | Topic | Example | What you learn |
-| --- | --- | --- | --- |
-| 1 | Headers | `Accept: application/json` | Missing header → 200, wrong header → **406** |
-| 2 | Pagination | `?page[limit]=20&page[offset]=10` | 10 items by default, **20 at most**; `meta.count` = total, `links.next` = next page |
-| 3 | Only the data you need | `?fields[anime]=slug,averageRating` | The server sends only the fields you ask for |
-| 4 | Sorting | `?sort=-averageRating` | `sort=x` small → big, `sort=-x` big → small |
-| 5 | Filtering | `?filter[seasonYear]=2020&filter[subtype]=TV` | Get only the items that match; combine several filters |
-| 6 | One item | `/anime/1` | The id goes in the **path**, and `data` is an **object**, not a list |
-| 7 | Related data | `/anime/1/episodes`, `?include=categories` | Resources are connected; `include` fetches them in one request |
-| 8 | Other endpoints | `/trending/anime`, `/categories` | One API has many resources |
-| 9 | Errors | `?sort=banana` | A real API explains the mistake in an `errors` array |
-| 10 | Real data is not perfect | `?filter[status]=upcoming` | Values you expected can be `null` |
+|Part|Topic|Example|What you learn|
+|-|-|-|-|
+|1|Headers|`Accept: application/json`|Missing header → 200, wrong header → **406**|
+|2|Pagination|`?page\[limit]=20\&page\[offset]=10`|10 items by default, **20 at most**; `meta.count` = total, `links.next` = next page|
+|3|Only the data you need|`?fields\[anime]=slug,averageRating`|The server sends only the fields you ask for|
+|4|Sorting|`?sort=-averageRating`|`sort=x` small → big, `sort=-x` big → small|
+|5|Filtering|`?filter\[seasonYear]=2020\&filter\[subtype]=TV`|Get only the items that match; combine several filters|
+|6|One item|`/anime/1`|The id goes in the **path**, and `data` is an **object**, not a list|
+|7|Related data|`/anime/1/episodes`, `?include=categories`|Resources are connected; `include` fetches them in one request|
+|8|Other endpoints|`/trending/anime`, `/categories`|One API has many resources|
+|9|Errors|`?sort=banana`|A real API explains the mistake in an `errors` array|
+|10|Real data is not perfect|`?filter\[status]=upcoming`|Values you expected can be `null`|
 
 #### Ask only for what you need
 
-Each anime in Kitsu has **more than 30 attributes**: titles in many languages, rating statistics, cover images, dates, YouTube id... Our app uses only **4** of them. With `fields[anime]`, we tell the server which ones to send (part 3 of `kitsu.http`):
+Each anime in Kitsu has **more than 30 attributes**: titles in many languages, rating statistics, cover images, dates, YouTube id... Our app uses only **4** of them. With `fields\[anime]`, we tell the server which ones to send (part 3 of `kitsu.http`):
 
 ```http
-GET {{base}}/anime?fields[anime]=slug,description,averageRating,posterImage
+GET {{base}}/anime?fields\[anime]=slug,description,averageRating,posterImage
 Accept: application/vnd.api+json
 ```
 
-| Request | Size of 10 anime |
-| --- | --- |
-| `/anime` | about **60 KB** |
-| `/anime?fields[anime]=slug,description,averageRating,posterImage` | about **15 KB** (4 times smaller) |
+|Request|Size of 10 anime|
+|-|-|
+|`/anime`|about **60 KB**|
+|`/anime?fields\[anime]=slug,description,averageRating,posterImage`|about **15 KB** (4 times smaller)|
 
 Less data means a faster response, less mobile data for the user, and less JSON to parse. Not every API supports this, so always check the documentation.
 
@@ -205,7 +207,7 @@ DummyJSON gave us simple errors. Kitsu tells us exactly what went wrong, in the 
 
 ```json
 {
-  "errors": [
+  "errors": \[
     {
       "title": "Invalid page value",
       "detail": "Limit exceeds maximum page size of 20.",
@@ -218,36 +220,36 @@ DummyJSON gave us simple errors. Kitsu tells us exactly what went wrong, in the 
 
 When a request fails, **read the body, not only the status code**. In Dio, it is in `e.response?.data`.
 
-### 3. Headers: Accept and Content-Type
+### 3\. Headers: Accept and Content-Type
 
 Headers are extra information that travels with the request and the response.
 
-| Header | Who sends it | Meaning |
-| --- | --- | --- |
-| `Accept` | Client (in the request) | "This is the format **I want back**" |
-| `Content-Type` | Whoever sends a body | "This is the format of the body **I am sending**" |
+|Header|Who sends it|Meaning|
+|-|-|-|
+|`Accept`|Client (in the request)|"This is the format **I want back**"|
+|`Content-Type`|Whoever sends a body|"This is the format of the body **I am sending**"|
 
 Kitsu uses the **JSON:API** format, so its type is `application/vnd.api+json`, not the usual `application/json`.
 
 **Try it yourself** with part 1 of `kitsu.http`:
 
-| Request | `Accept` header | Result |
-| --- | --- | --- |
-| 1.1 | `application/vnd.api+json` | ✅ 200 OK |
-| 1.2 | *(none)* | ✅ 200 OK: the server picks its default format |
-| 1.3 | `application/json` | ❌ **406 Not Acceptable**: "I can't give you that format" |
+|Request|`Accept` header|Result|
+|-|-|-|
+|1.1|`application/vnd.api+json`|✅ 200 OK|
+|1.2|*(none)*|✅ 200 OK: the server picks its default format|
+|1.3|`application/json`|❌ **406 Not Acceptable**: "I can't give you that format"|
 
 So why send it at all if it works without it?
 Because headers are a **contract** between the app and the server. Some servers are relaxed when a header is missing, and some are strict. Our code should say exactly what it expects instead of hoping the server is kind. That's why we put the headers in `BaseOptions`.
 
 > The most famous header, `Authorization`, is not here yet. We'll add it in the authentication section, when we learn what a token is.
 
-### 4. BaseOptions: one place for the shared settings
+### 4\. BaseOptions: one place for the shared settings
 
-📄 `lib/anime_service.dart`
+📄 `lib/anime\_service.dart`
 
 ```dart
-static final _dio = Dio(
+static final \_dio = Dio(
   BaseOptions(
     baseUrl: "https://kitsu.app/api/edge",
 
@@ -265,17 +267,17 @@ static final _dio = Dio(
 
 Everything in `BaseOptions` is added to **every** request this Dio instance sends. You write it once.
 
-| Setting | What it does | When it fails, you get |
-| --- | --- | --- |
-| `baseUrl` | The common start of every URL. Then `_dio.get("/anime")` is enough | — |
-| `connectTimeout` | Max time to **open the connection** to the server | `connectionTimeout` |
-| `sendTimeout` | Max time to **upload** the request body (POST, PUT, uploads) | `sendTimeout` |
-| `receiveTimeout` | Max time to **receive** the response | `receiveTimeout` |
-| `headers` | Headers sent with every request | — |
+|Setting|What it does|When it fails, you get|
+|-|-|-|
+|`baseUrl`|The common start of every URL. Then `\_dio.get("/anime")` is enough|—|
+|`connectTimeout`|Max time to **open the connection** to the server|`connectionTimeout`|
+|`sendTimeout`|Max time to **upload** the request body (POST, PUT, uploads)|`sendTimeout`|
+|`receiveTimeout`|Max time to **receive** the response|`receiveTimeout`|
+|`headers`|Headers sent with every request|—|
 
 Without timeouts, a request on a bad network can wait almost forever, and the user stares at "Loading ..." with no answer.
 
-### 5. The model: from JSON to a Dart object
+### 5\. The model: from JSON to a Dart object
 
 In Section 6 we said: *"In real projects we add an extra layer called a model."* This is it.
 
@@ -298,11 +300,11 @@ class Anime {
   });
 
   factory Anime.fromJson(Map<String, dynamic> data) {
-    final id = data["id"];
-    final name = data["attributes"]["slug"];
-    final desc = data["attributes"]["description"];
-    final image = data["attributes"]["posterImage"]["medium"];
-    final rating = data["attributes"]["averageRating"];
+    final id = data\["id"];
+    final name = data\["attributes"]\["slug"];
+    final desc = data\["attributes"]\["description"];
+    final image = data\["attributes"]\["posterImage"]\["medium"];
+    final rating = data\["attributes"]\["averageRating"];
 
     return Anime(id: id, name: name, desc: desc, image: image, rating: rating);
   }
@@ -310,17 +312,18 @@ class Anime {
 ```
 
 **Why a model?**
-- The UI writes `anime.name` instead of `item["attributes"]["slug"]`. That means fewer typos, and the editor can autocomplete it.
-- Each value has a **type**, so mistakes show up early.
-- If the API changes, you fix **one** place (`fromJson`), not every widget.
+
+* The UI writes `anime.name` instead of `item\["attributes"]\["slug"]`. That means fewer typos, and the editor can autocomplete it.
+* Each value has a **type**, so mistakes show up early.
+* If the API changes, you fix **one** place (`fromJson`), not every widget.
 
 **`factory` constructor:** a constructor that can run code (here, reading the JSON) before it returns the object.
 
 The service turns the whole list into models:
 
 ```dart
-final data = response.data["data"] as List;
-final List<Anime> animes = [];
+final data = response.data\["data"] as List;
+final List<Anime> animes = \[];
 for (var item in data) {
   animes.add(Anime.fromJson(item));
 }
@@ -331,21 +334,21 @@ return animes;
 JSON text ──Dio──▶ Map<String, dynamic> ──fromJson──▶ Anime ──▶ List<Anime>
 ```
 
-> 💡 **Think about it:** what happens to `fromJson` if a real anime has no rating and the API sends `"averageRating": null`? Send request 10.1 in `kitsu.http` and see for yourself. Keep this question in mind!
+> 💡 \*\*Think about it:\*\* what happens to `fromJson` if a real anime has no rating and the API sends `"averageRating": null`? Send request 10.1 in `kitsu.http` and see for yourself. Keep this question in mind!
 
-### 6. Error handling: our own ApiException
+### 6\. Error handling: our own ApiException
 
-In Section 6 (`weather_app`), the service threw a plain `Exception`, and the UI had to clean up the text:
+In Section 6 (`weather\_app`), the service threw a plain `Exception`, and the UI had to clean up the text:
 
 ```dart
 throw Exception('No internet connection.');
 // in the UI:
-_error = e.toString().replaceFirst('Exception: ', '');
+\_error = e.toString().replaceFirst('Exception: ', '');
 ```
 
 That works, but the UI depends on the text format of `Exception`. Now we create **our own exception class** that carries a clean message.
 
-📄 `lib/api_exception.dart`
+📄 `lib/api\_exception.dart`
 
 ```dart
 class ApiException implements Exception {
@@ -361,7 +364,7 @@ class ApiException implements Exception {
       case DioExceptionType.connectionError:
         return const ApiException("No internet connection.");
       case DioExceptionType.badResponse:
-        return ApiException._fromStatusCode(e.response?.statusCode);
+        return ApiException.\_fromStatusCode(e.response?.statusCode);
       // ... one case for every DioExceptionType
     }
   }
@@ -370,16 +373,16 @@ class ApiException implements Exception {
 
 For `badResponse`, the message depends on the status code:
 
-| Code | Message |
-| --- | --- |
-| 400 | Bad request. |
-| 401 | Unauthorized. Please log in again. |
-| 403 | You don't have permission to do this. |
-| 404 | Requested data was not found. |
-| 429 | Too many requests. Slow down a little. |
-| 500 / 502 / 503 | Server error. Please try again later. |
+|Code|Message|
+|-|-|
+|400|Bad request.|
+|401|Unauthorized. Please log in again.|
+|403|You don't have permission to do this.|
+|404|Requested data was not found.|
+|429|Too many requests. Slow down a little.|
+|500 / 502 / 503|Server error. Please try again later.|
 
-> **New in Dio 5:** `DioExceptionType.transformTimeout` (processing the response took too long). Because our `switch` covers every type, Dart **forces** us to handle it, or the code doesn't compile.
+> \*\*New in Dio 5:\*\* `DioExceptionType.transformTimeout` (processing the response took too long). Because our `switch` covers every type, Dart \*\*forces\*\* us to handle it, or the code doesn't compile.
 
 **Each layer has one job:**
 
@@ -407,44 +410,44 @@ try {
 > ❌ `catch (e) { rethrow; }` with nobody catching above it does nothing useful. The app still crashes and the user sees nothing.
 > ✅ Translate the error into something meaningful, and catch it where you can show it.
 
-### 7. Pagination: infinite scroll
+### 7\. Pagination: infinite scroll
 
 A real API never sends all its data at once. Kitsu has thousands of anime, so it sends **pages** of 10.
 
-| Request | Items |
-| --- | --- |
-| `/anime?page[offset]=0` | 1 – 10 |
-| `/anime?page[offset]=10` | 11 – 20 |
-| `/anime?page[offset]=20` | 21 – 30 |
+|Request|Items|
+|-|-|
+|`/anime?page\[offset]=0`|1 – 10|
+|`/anime?page\[offset]=10`|11 – 20|
+|`/anime?page\[offset]=20`|21 – 30|
 
-📄 `lib/home_page.dart`
+📄 `lib/home\_page.dart`
 
 ```dart
-_scrollController.addListener(() {
-  if (_scrollController.position.pixels + 200 >
-      _scrollController.position.maxScrollExtent) {
+\_scrollController.addListener(() {
+  if (\_scrollController.position.pixels + 200 >
+      \_scrollController.position.maxScrollExtent) {
     offset += 10;
-    _getData();
+    \_getData();
   }
 });
 ```
 
-| Part | Meaning |
-| --- | --- |
-| `position.pixels` | How far the user has scrolled |
-| `position.maxScrollExtent` | Where the list ends |
-| `+ 200` | Start loading a little **before** the end, so scrolling feels smooth |
-| `animes.addAll(data)` | New items are **added** to the list, not replacing it |
+|Part|Meaning|
+|-|-|
+|`position.pixels`|How far the user has scrolled|
+|`position.maxScrollExtent`|Where the list ends|
+|`+ 200`|Start loading a little **before** the end, so scrolling feels smooth|
+|`animes.addAll(data)`|New items are **added** to the list, not replacing it|
 
 And in the service, Dio builds the URL from the map:
 
 ```dart
-_dio.get("/anime", queryParameters: {"page[offset]": offset});
+\_dio.get("/anime", queryParameters: {"page\[offset]": offset});
 ```
 
-### 8. The UI: states, mounted and dispose
+### 8\. The UI: states, mounted and dispose
 
-📄 `lib/home_page.dart`
+📄 `lib/home\_page.dart`
 
 **Start loading when the page opens.** `initState` runs once, when the widget is created:
 
@@ -452,7 +455,7 @@ _dio.get("/anime", queryParameters: {"page[offset]": offset});
 @override
 void initState() {
   super.initState();
-  _getData();
+  \_getData();
   ...
 }
 ```
@@ -465,11 +468,11 @@ if (animes.isEmpty) {
     body: Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
+        children: \[
           Text(value, textAlign: TextAlign.center),
           const SizedBox(height: 12),
           if (value != "Loading ...")
-            ElevatedButton(onPressed: _getData, child: const Text("Retry")),
+            ElevatedButton(onPressed: \_getData, child: const Text("Retry")),
         ],
       ),
     ),
@@ -491,14 +494,14 @@ setState(() { ... });
 ```dart
 @override
 void dispose() {
-  _scrollController.dispose();
+  \_scrollController.dispose();
   super.dispose();
 }
 ```
 
-> **Rule:** if you create a controller in a `State`, dispose it in `dispose()`.
+> \*\*Rule:\*\* if you create a controller in a `State`, dispose it in `dispose()`.
 
-**Images from the network.** 📄 `lib/anime_card.dart`. If an image fails to load, `errorBuilder` shows something else instead of breaking the card:
+**Images from the network.** 📄 `lib/anime\_card.dart`. If an image fails to load, `errorBuilder` shows something else instead of breaking the card:
 
 ```dart
 Image.network(
@@ -507,7 +510,7 @@ Image.network(
 )
 ```
 
----
+\---
 
 ## The full flow
 
@@ -516,12 +519,12 @@ sequenceDiagram
     participant UI as HomePage
     participant S as AnimeService
     participant API as Kitsu API
-    UI->>UI: initState → _getData()<br/>value = "Loading ..."
+    UI->>UI: initState → \_getData()<br/>value = "Loading ..."
     UI->>S: getAllData(offset: 0)
-    S->>API: GET /anime?page[offset]=0<br/>(baseUrl + headers + timeouts)
+    S->>API: GET /anime?page\[offset]=0<br/>(baseUrl + headers + timeouts)
     alt success
         API-->>S: 200 + JSON
-        S->>S: data["data"] → Anime.fromJson → list of Anime
+        S->>S: data\["data"] → Anime.fromJson → list of Anime
         S-->>UI: list of Anime
         UI->>UI: mounted? → animes.addAll → setState → GridView
     else failure
@@ -530,26 +533,26 @@ sequenceDiagram
         S-->>UI: throws ApiException
         UI->>UI: value = e.message → message + Retry
     end
-    Note over UI: User scrolls near the end →<br/>offset += 10 → _getData() again
+    Note over UI: User scrolls near the end →<br/>offset += 10 → \_getData() again
 ```
 
----
+\---
 
 ## Break it on purpose
 
 The best way to understand errors is to cause them. Try each one, read the message, then undo the change.
 
-| Do this | Where | Message you should see |
-| --- | --- | --- |
-| Turn off your internet, then start the app | Your device | No internet connection. |
-| Change `"/anime"` to `"/animee"` | `anime_service.dart` | Requested data was not found. |
-| Set `connectTimeout` to `Duration(milliseconds: 1)` | `anime_service.dart` | Connection timed out. Please try again. |
-| Change the `Accept` header to `"application/json"` | `anime_service.dart` | Unexpected error (406). |
-| Change `["data"]` to `["dataa"]` | `anime_service.dart` | Failed to read data from the server. |
+|Do this|Where|Message you should see|
+|-|-|-|
+|Turn off your internet, then start the app|Your device|No internet connection.|
+|Change `"/anime"` to `"/animee"`|`anime\_service.dart`|Requested data was not found.|
+|Set `connectTimeout` to `Duration(milliseconds: 1)`|`anime\_service.dart`|Connection timed out. Please try again.|
+|Change the `Accept` header to `"application/json"`|`anime\_service.dart`|Unexpected error (406).|
+|Change `\["data"]` to `\["dataa"]`|`anime\_service.dart`|Failed to read data from the server.|
 
 Then turn your internet back on and press **Retry**.
 
----
+\---
 
 ## Your task (Google Classroom)
 
@@ -558,11 +561,12 @@ This repository is the **base project**: it shows the concepts, and it works whe
 But a real API doesn't always go well. In **Google Classroom** you'll find a task that takes this base project and makes it **real**: an app that keeps working when a real API surprises it. All the details and requirements are in the task.
 
 Before you start it, make sure you:
-- sent every request in [`kitsu.http`](kitsu.http) and read the responses, especially **part 10**,
-- tried every row of [Break it on purpose](#break-it-on-purpose),
-- can answer [Check yourself](#check-yourself) without looking.
 
----
+* sent every request in [`kitsu.http`](kitsu.http) and read the responses, especially **part 10**,
+* tried every row of [Break it on purpose](#break-it-on-purpose),
+* can answer [Check yourself](#check-yourself) without looking.
+
+\---
 
 ## What's next
 
@@ -570,7 +574,7 @@ Before you start it, make sure you:
 
 **After that: Authentication.** We'll learn what a **JWT** token is, how its **digital signature** works, how to store it safely, and how **interceptors** add the `Authorization` header to every request for us.
 
----
+\---
 
 ## How to run the project
 
@@ -588,7 +592,7 @@ Kitsu is free and needs **no API key** to read anime, so the app works right awa
 
 To try the requests in `kitsu.http`, install the [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) extension in VS Code, open the file, and click **Send Request** above any request.
 
----
+\---
 
 ## Check yourself
 
@@ -603,20 +607,93 @@ You are ready for the next section if you can answer these without looking:
 7. Why did we create `ApiException` instead of throwing a plain `Exception`?
 8. Why is `catch (e) { rethrow; }` not enough on its own?
 9. Why do we check `mounted` after `await`?
-10. What happens if we never call `_scrollController.dispose()`?
-11. How does `page[offset]` work? How many items does Kitsu send per page by default, and at most?
-12. What does `fields[anime]=...` do, and why does it make the app faster?
+10. What happens if we never call `\_scrollController.dispose()`?
+11. How does `page\[offset]` work? How many items does Kitsu send per page by default, and at most?
+12. What does `fields\[anime]=...` do, and why does it make the app faster?
 13. What is the difference between `sort=averageRating` and `sort=-averageRating`?
 14. In `/anime` the `data` is a list, but in `/anime/1` it is an object. Why does this matter when you write `fromJson`?
 15. A request fails with 400. Where do you look to find out exactly why?
 
----
+\---
 
 ## Resources
 
-- [Section 6 repository](https://github.com/Atef-Mousa/flutter-course-section-6)
-- [dio package](https://pub.dev/packages/dio)
-- [Kitsu API documentation](https://kitsu.docs.apiary.io/)
-- [JSON:API specification](https://jsonapi.org/)
-- [REST Client extension for VS Code](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)
-- [HTTP status codes on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
+* [Section 6 repository](https://github.com/Atef-Mousa/flutter-course-section-6)
+* [dio package](https://pub.dev/packages/dio)
+* [Kitsu API documentation](https://kitsu.docs.apiary.io/)
+* [JSON:API specification](https://jsonapi.org/)
+* [REST Client extension for VS Code](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)
+* [HTTP status codes on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
+
+
+
+Part C – Navigation and State
+
+
+
+1\. Test 1
+
+
+
+The heart on Home was updated because context.go() navigated to Home by creating a new page instance
+
+The Home page's initState() was called again when returning
+
+The console showed Home: initState, confirming that Home was initialized again
+
+The new AnimeCard instances loaded the latest favourites from SharedPreferences
+
+
+
+2\. Test 2
+
+
+
+The heart on Home was still filled because context.push() kept the previous Home page in the navigation stack
+
+When returning with pop(), Flutter displayed the existing Home page instead of creating a new one
+
+The console did not show Home: initState again
+
+Therefore, the old AnimeCard state was still displayed
+
+
+
+3\. Correct and Old State
+
+
+
+The Favourites screen had the correct favourites because it loaded the latest saved IDs from SharedPreferences
+
+The Home screen was showing an old copy of the favourite state
+
+The saved data was correct, but the Home UI had not refreshed
+
+
+
+4\. Fixing Test 2
+
+
+
+I used setState() after returning from the Favourites screen to refresh the Home page
+
+I also changed the AnimeCard keys using a version number to recreate the cards and reload their favourite states
+
+This fixed the stale heart problem
+
+The solution works, but manually refreshing and recreating widgets is not very clean
+
+
+
+5\. Scaling to 10 Screens
+
+
+
+This solution would not work well if 10 screens displayed favourites
+
+Each screen would need its own refresh logic and callbacks
+
+This would make the code harder to maintain and could cause synchronization problems
+
+A shared state management solution would be better for a larger application
+
